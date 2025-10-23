@@ -1,0 +1,167 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+  </head>
+  <body>
+    <main class="p-4 bg-gray-100 dark:bg-gray-800 h-screen w-screen">
+        <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" onclick="showPopUp()">Upload file</button>
+
+        <div class="pop hidden backdrop-blur fixed top-0 left-0 h-screen w-screen flex items-center justify-center">
+           
+            <form action="/upload-file"
+            method="post"
+            enctype="multipart/form-data">
+
+            <div class="flex items-center justify-center w-96">
+    <label for="dropzone-file" class="flex flex-col items-center justify-center w-96 h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600">
+        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+            <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
+            </svg>
+            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+        </div>
+        <input id="dropzone-file" type="file" class="hidden"  name="file"/>
+    </label>
+</div> 
+<button class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+    Upload File
+</button>
+            </form>
+
+<button 
+class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 text-xl"
+onclick="hidePopUp()"><i class="ri-close-line"></i></button>
+
+
+        </div>
+    </main>
+    
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script>
+        function showPopUp(){
+            document.querySelector('.pop').style.display='flex'
+        }
+
+        function hidePopUp(){
+            document.querySelector('.pop').style.display='none'
+        }
+        if (new URLSearchParams(window.location.search).get('uploaded') === '1') {
+          alert('File uploaded successfully');
+          history.replaceState(null, '', window.location.pathname);
+        }
+    </script>
+
+    <div class="space-y-8">
+    <!-- Upload Section -->
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Upload Files</h2>
+        <form action="/upload-file" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <div class="flex items-center justify-center w-full">
+                <label for="file" class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-500 mb-4"></i>
+                        <p class="mb-2 text-sm text-gray-500">
+                            <span class="font-semibold">Click to upload</span> or drag and drop
+                        </p>
+                        <p class="text-xs text-gray-500">Any file up to 20MB</p>
+                    </div>
+                    <input id="file" name="file" type="file" class="hidden" />
+                </label>
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                Upload File
+            </button>
+        </form>
+    </div>
+
+    <!-- Files List Section -->
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">Your Files</h2>
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Size</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200" id="filesList">
+                    <!-- Files will be loaded here via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fetch and display files
+async function loadFiles() {
+    try {
+        const response = await fetch('/files');
+        const files = await response.json();
+        const tbody = document.getElementById('filesList');
+        tbody.innerHTML = files.map(file => `
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="flex items-center">
+                        <i class="fas fa-file text-gray-400 mr-3"></i>
+                        <div class="text-sm font-medium text-gray-900">${file.originalName}</div>
+                    </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-500">${file.mimetype}</div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                    <a href="/files/${file._id}/download" class="text-blue-600 hover:text-blue-900">
+                        <i class="fas fa-download mr-1"></i> Download
+                    </a>
+                </td>
+            </tr>
+        `).join('');
+    } catch (error) {
+        console.error('Error loading files:', error);
+    }
+}
+
+// Load files on page load
+document.addEventListener('DOMContentLoaded', loadFiles);
+
+// Show filename when file selected
+document.getElementById('file').addEventListener('change', function(e) {
+    const fileName = e.target.files[0]?.name;
+    if (fileName) {
+        const label = this.previousElementSibling;
+        label.querySelector('p').textContent = fileName;
+    }
+});
+
+// Show upload success message
+if (new URLSearchParams(window.location.search).get('uploaded') === '1') {
+    const alert = document.createElement('div');
+    alert.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg';
+    alert.textContent = 'File uploaded successfully!';
+    document.body.appendChild(alert);
+    setTimeout(() => alert.remove(), 3000);
+    history.replaceState(null, '', window.location.pathname);
+    loadFiles(); // Refresh the files list
+}
+</script>
+  </body>
+</html>

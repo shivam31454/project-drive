@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Drive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center">
+                        <i class="fas fa-cloud text-blue-500 text-2xl mr-2"></i>
+                        <span class="font-bold text-xl text-gray-800">Project Drive</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <% if (locals.user) { %>
+                        <span class="text-gray-600">Welcome, <%= user.username %></span>
+                        <a href="/logout" class="text-red-500 hover:text-red-700">Logout</a>
+                    <% } else { %>
+                        <a href="/user/login" class="text-blue-500 hover:text-blue-700">Login</a>
+                        <a href="/user/register" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Register</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <%- body %>
+    </main>
+
+    <footer class="bg-white shadow-lg mt-8">
+        <div class="max-w-7xl mx-auto py-4 px-4 text-center text-gray-600">
+            &copy; 2024 Project Drive. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
