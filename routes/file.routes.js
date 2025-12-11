@@ -25,6 +25,8 @@ const upload = multer({ storage, limits: { fileSize: 20 * 1024 * 1024 } }); // 2
 // POST /upload-file (matches your home.ejs form action)
 router.post('/upload-file', auth, upload.single('file'), async (req, res) => {
   try {
+    // Defensive check - auth middleware should already ensure req.user exists
+    if (!req.user) return res.status(401).redirect('/user/login');
     console.log('Upload route hit. user:', req.user);
     console.log('req.file:', req.file);
 

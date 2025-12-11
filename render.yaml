@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: project-drive
+    env: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: UPLOAD_DIR
+        value: uploads
+# Note: Do NOT store sensitive values (MONGO_URI, JWT_SECRET) in this file if the repo is public.
+# Use Render Dashboard or Render API to set those securely.

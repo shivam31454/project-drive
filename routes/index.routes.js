@@ -1,10 +1,24 @@
-const express=require('express')
+const express = require('express');
+const router = express.Router();
+const auth = require('../middleware/auth');
 
-const router=express.Router();
+router.get('/', (req, res) => {
+    if (res.locals.user) {
+        return res.redirect('/home');
+    }
+    res.render('login');
+});
 
-router.get('/home',(req,res)=>{
-    res.render('home')
-})
+router.get('/home', auth, (req, res) => {
+    res.render('home', { 
+        user: req.user,
+        title: 'Home'
+    });
+});
 
+router.get('/logout', (req, res) => {
+    res.clearCookie('token');
+    res.redirect('/');
+});
 
-module.exports=router
+module.exports = router;

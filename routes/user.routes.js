@@ -25,8 +25,9 @@ router.post('/register',
       const hash = await bcrypt.hash(password, 10);
       const newUser = await User.create({ email, username, password: hash });
 
+      // set cookie for 7 days, path=/ to ensure it's sent on redirects
       const token = jwt.sign({ userId: newUser._id, username: newUser.username }, process.env.JWT_SECRET);
-      res.cookie('token', token, { httpOnly: true, sameSite: 'lax' });
+      res.cookie('token', token, { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 7 * 24 * 60 * 60 * 1000 });
       return res.redirect('/home');
     } catch (err) {
       console.error('Register error:', err);
@@ -54,8 +55,9 @@ router.post('/login',
       const ok = await bcrypt.compare(password, user.password);
       if (!ok) return res.status(400).json({ message: 'Invalid credentials' });
 
+      // set cookie for 7 days, path=/ to ensure it's sent on redirects
       const token = jwt.sign({ userId: user._id, username: user.username }, process.env.JWT_SECRET);
-      res.cookie('token', token, { httpOnly: true, sameSite: 'lax' });
+      res.cookie('token', token, { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 7 * 24 * 60 * 60 * 1000 });
       return res.redirect('/home');
     } catch (err) {
       console.error('Login error:', err);

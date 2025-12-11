@@ -3,40 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Drive</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title><%= typeof title !== 'undefined' ? title + ' - ' : '' %>Project Drive</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
 </head>
 <body class="bg-gray-50">
-    <nav class="bg-white shadow-lg">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex justify-between h-16">
+    <!-- Navigation -->
+    <nav class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
                 <div class="flex items-center">
-                    <a href="/" class="flex items-center">
-                        <i class="fas fa-cloud text-blue-500 text-2xl mr-2"></i>
-                        <span class="font-bold text-xl text-gray-800">Project Drive</span>
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="ri-cloud-fill text-blue-600 text-2xl"></i>
+                        <span class="font-bold text-xl text-gray-900">Project Drive</span>
                     </a>
                 </div>
                 <div class="flex items-center space-x-4">
-                    <% if (locals.user) { %>
-                        <span class="text-gray-600">Welcome, <%= user.username %></span>
-                        <a href="/logout" class="text-red-500 hover:text-red-700">Logout</a>
+                    <% if (user) { %>
+                        <div class="flex items-center space-x-4">
+                            <!-- User Profile Dropdown -->
+                            <div class="relative group">
+                                <button class="flex items-center space-x-2 px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors text-blue-600 font-medium">
+                                    <i class="ri-user-circle-fill text-xl"></i>
+                                    <span class="hidden sm:inline"><%= user.username %></span>
+                                    <i class="ri-arrow-down-s-line text-sm"></i>
+                                </button>
+                                <!-- Dropdown Menu -->
+                                <div class="absolute right-0 mt-0 w-48 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                                    <div class="px-4 py-3 border-b border-gray-200">
+                                        <p class="text-sm text-gray-600">Logged in as</p>
+                                        <p class="font-semibold text-gray-900"><%= user.username %></p>
+                                    </div>
+                                    <a href="/logout" class="flex items-center space-x-2 w-full px-4 py-2 text-red-600 hover:bg-red-50 transition-colors text-sm font-medium">
+                                        <i class="ri-logout-box-r-line"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     <% } else { %>
-                        <a href="/user/login" class="text-blue-500 hover:text-blue-700">Login</a>
-                        <a href="/user/register" class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600">Register</a>
+                        <a href="/user/login" class="text-blue-600 hover:text-blue-700 font-medium text-sm">
+                            Login
+                        </a>
+                        <a href="/user/register" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm font-medium">
+                            Register
+                        </a>
                     <% } %>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8 px-4">
         <%- body %>
     </main>
 
-    <footer class="bg-white shadow-lg mt-8">
-        <div class="max-w-7xl mx-auto py-4 px-4 text-center text-gray-600">
-            &copy; 2024 Project Drive. All rights reserved.
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-gray-600 text-sm">
+            &copy; 2024 Project Drive. Securely store and share your files.
         </div>
     </footer>
 </body>
